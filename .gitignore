@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+.agent/
+.agents/
+.gemini/
+graphify-out/
+darken_text.py

@@ -1,20 +1,17 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Luxe Hotels & Resorts
 
-# Run and deploy your AI Studio app
+Architectural luxury hospitality website built with React, TypeScript, Vite, and Tailwind CSS.
 
-This contains everything you need to run your app locally.
+## Features
+- Modular architectural sections (`Hero`, `SuitesSection`, `ExperienceSection`, `ReviewsSection`, `BookingSection`, `ConciergeGuide`)
+- Native top-layer `<dialog>` suite preview modal and mobile navigation drawer
+- Interactive direct-stay rate estimator and reservation inquiry workflow
+- Handheld (`<= 640px`) quick-reserve bottom dock
+- 13-point SEO, Open Graph, Geo tags, `Schema.org` `Hotel` JSON-LD, and security headers via `vercel.json`
 
-View your app in AI Studio: https://ai.studio/apps/12d199f9-836b-46ff-9105-4c7eba6cefca
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Commands
+```bash
+npm install
+npm run dev
+npm run build
+```

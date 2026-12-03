@@ -34,15 +34,12 @@ export default function SuitesSection({ onSelectSuite }: SuitesSectionProps) {
     <section id="suites" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
         <div className="max-w-2xl">
-          <p className="text-xs uppercase tracking-[0.26em] text-[#7A5C21] font-semibold mb-3">
-            Residences &amp; Suites
-          </p>
           <h2 className="font-serif text-4xl sm:text-5xl text-[#1C1917] leading-tight">
             Spaces shaped by light, stone, and stillness.
           </h2>
         </div>
-        <p className="text-sm sm:text-base text-[#1C1917]/70 max-w-md">
-          Inspect floor details and amenities for each architectural suite, then lock in direct-booking rates with zero intermediary fees.
+        <p className="text-base text-[#1C1917]/75 max-w-md">
+          Inspect floor details and amenities for each architectural suite, then reserve direct rates with zero booking platform fees.
         </p>
       </div>
 
@@ -62,25 +59,24 @@ export default function SuitesSection({ onSelectSuite }: SuitesSectionProps) {
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
-              <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#1C1917]/85 text-[#E6C783] text-[11px] uppercase tracking-[0.18em] font-medium backdrop-blur-sm">
-                {suite.category}
-              </span>
-              <span className="absolute bottom-4 right-4 px-4 py-1.5 rounded-full bg-[#F4F1ED] text-[#1C1917] text-sm font-semibold shadow-md">
-                ${suite.ratePerNight}
-                <span className="text-xs font-normal text-[#1C1917]/65"> / night</span>
-              </span>
             </div>
 
             <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-6">
               <div>
-                <h3 className="font-serif text-2xl sm:text-3xl text-[#1C1917] mb-2">
-                  {suite.name}
-                </h3>
-                <p className="text-sm text-[#1C1917]/72 leading-relaxed mb-5">
+                <div className="flex items-baseline justify-between gap-4 mb-1.5">
+                  <h3 className="font-serif text-2xl sm:text-3xl text-[#1C1917]">
+                    {suite.name}
+                  </h3>
+                  <span className="text-base font-semibold text-[#7A5C21] tabular-nums shrink-0">
+                    ${suite.ratePerNight} / night
+                  </span>
+                </div>
+                <p className="text-sm text-[#7A5C21] mb-3">{suite.category}</p>
+                <p className="text-base text-[#1C1917]/75 leading-relaxed mb-5">
                   {suite.summary}
                 </p>
 
-                <div className="flex flex-wrap gap-4 text-xs text-[#1C1917]/75 border-y border-[#1C1917]/10 py-3">
+                <div className="flex flex-wrap gap-4 text-sm text-[#1C1917]/75 border-y border-[#1C1917]/10 py-3 tabular-nums">
                   <span className="inline-flex items-center gap-1.5">
                     <Maximize2 className="w-3.5 h-3.5 text-[#7A5C21]" />
                     {suite.size}
@@ -96,20 +92,20 @@ export default function SuitesSection({ onSelectSuite }: SuitesSectionProps) {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-4">
                 <button
                   type="button"
                   onClick={() => openModal(suite)}
-                  className="flex-1 min-h-[44px] px-4 rounded-full border border-[#1C1917]/25 text-xs font-semibold uppercase tracking-[0.15em] text-[#1C1917] hover:bg-[#1C1917] hover:text-white transition-colors cursor-pointer"
+                  className="min-h-[44px] text-sm font-medium text-[#1C1917]/80 hover:text-[#7A5C21] transition-colors cursor-pointer"
                 >
-                  Suite Details
+                  Inspect floor details
                 </button>
                 <button
                   type="button"
                   onClick={() => handleReserveSuite(suite.name)}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[#1C1917] text-[#F4F1ED] text-xs font-semibold uppercase tracking-[0.15em] hover:bg-[#7A5C21] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[46px] px-6 rounded-full bg-[#1C1917] text-[#F4F1ED] text-sm font-semibold hover:bg-[#7A5C21] transition-colors cursor-pointer"
                 >
-                  <span>Select Suite</span>
+                  <span>Select suite</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
               </div>
@@ -133,15 +129,15 @@ export default function SuitesSection({ onSelectSuite }: SuitesSectionProps) {
           <div className="p-6 sm:p-8">
             <div className="flex items-start justify-between gap-4 border-b border-white/15 pb-5">
               <div>
-                <p className="text-xs uppercase tracking-[0.22em] text-[#E6C783]">
-                  {activeSuite.category} · {activeSuite.size}
-                </p>
                 <h3
                   id="luxe-suite-dialog-title"
-                  className="font-serif text-2xl sm:text-3xl text-white mt-1"
+                  className="font-serif text-2xl sm:text-3xl text-white"
                 >
                   {activeSuite.name}
                 </h3>
+                <p className="text-sm text-[#E6C783] mt-1 tabular-nums">
+                  {activeSuite.category} · {activeSuite.size}
+                </p>
               </div>
               <button
                 type="button"
@@ -162,18 +158,18 @@ export default function SuitesSection({ onSelectSuite }: SuitesSectionProps) {
               />
             </div>
 
-            <p className="mt-5 text-sm sm:text-base text-white/80 leading-relaxed">
+            <p className="mt-5 text-base text-white/80 leading-relaxed">
               {activeSuite.summary}
             </p>
 
             <div className="mt-6">
-              <h4 className="text-xs uppercase tracking-[0.2em] text-[#E6C783] font-semibold mb-3">
-                Included In-Suite Amenities
+              <h4 className="text-sm text-[#E6C783] font-semibold mb-3">
+                Included in-suite amenities
               </h4>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-white/85">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-base text-white/85">
                 {activeSuite.amenities.map((amenity) => (
                   <li key={amenity} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#C9A45C] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#C9A45C] shrink-0 mt-1" />
                     <span>{amenity}</span>
                   </li>
                 ))}
@@ -182,10 +178,8 @@ export default function SuitesSection({ onSelectSuite }: SuitesSectionProps) {
 
             <div className="mt-7 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className="text-xs uppercase tracking-widest text-white/55 block">
-                  Direct Nightly Rate
-                </span>
-                <span className="font-serif text-2xl text-white">
+                <span className="text-sm text-white/60 block">Direct nightly rate</span>
+                <span className="font-serif text-2xl text-white tabular-nums">
                   ${activeSuite.ratePerNight}{' '}
                   <span className="text-sm font-sans text-white/60">/ night</span>
                 </span>
@@ -193,9 +187,9 @@ export default function SuitesSection({ onSelectSuite }: SuitesSectionProps) {
               <button
                 type="button"
                 onClick={() => handleReserveSuite(activeSuite.name)}
-                className="min-h-[46px] px-7 rounded-full bg-[#C9A45C] text-[#1C1917] text-xs font-bold uppercase tracking-[0.18em] hover:bg-[#d9b672] transition-colors cursor-pointer"
+                className="min-h-[46px] px-7 rounded-full bg-[#C9A45C] text-[#1C1917] text-sm font-semibold hover:bg-[#d9b672] transition-colors cursor-pointer"
               >
-                Reserve This Suite
+                Reserve this suite
               </button>
             </div>
           </div>

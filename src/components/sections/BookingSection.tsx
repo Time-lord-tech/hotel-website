@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CalendarCheck, CheckCircle2, Sparkles } from 'lucide-react';
+import { CalendarCheck, CheckCircle2 } from 'lucide-react';
 import { suitesData } from '../../data/hotelData';
 
 type BookingSectionProps = {
@@ -67,14 +67,11 @@ export default function BookingSection({
   return (
     <section id="book" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 max-w-5xl mx-auto">
       <div className="bg-white rounded-3xl border border-[#1C1917]/12 shadow-xl p-6 sm:p-10 md:p-12">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-xs uppercase tracking-[0.26em] text-[#7A5C21] font-semibold mb-2">
-            Direct Reservation Engine
-          </p>
+        <div className="max-w-2xl mb-10">
           <h2 className="font-serif text-3xl sm:text-5xl text-[#1C1917]">
             Reserve Your Stay
           </h2>
-          <p className="text-sm sm:text-base text-[#1C1917]/70 mt-3">
+          <p className="text-base text-[#1C1917]/75 mt-3">
             Lock in direct best-rate privileges including complimentary artisan breakfast and priority suite upgrades.
           </p>
         </div>
@@ -86,25 +83,25 @@ export default function BookingSection({
             className="rounded-2xl bg-[#1C1917] text-[#F4F1ED] p-7 sm:p-10 text-center space-y-4"
           >
             <CheckCircle2 className="w-12 h-12 text-[#C9A45C] mx-auto" />
-            <p className="text-xs uppercase tracking-[0.24em] text-[#E6C783]">
-              Reservation Request Received · {confirmation.refCode}
+            <p className="text-sm text-[#E6C783] tabular-nums">
+              Reservation request received · {confirmation.refCode}
             </p>
             <h3 className="font-serif text-2xl sm:text-3xl text-white">
               We look forward to welcoming you, {guestName}.
             </h3>
-            <p className="text-sm sm:text-base text-white/80 max-w-lg mx-auto">
+            <p className="text-base text-white/80 max-w-lg mx-auto">
               Our reservations concierge has recorded your preference for{' '}
               <strong className="text-white">{suiteObj.name}</strong> ({confirmation.nights}{' '}
               {confirmation.nights === 1 ? 'night' : 'nights'}, estimated{' '}
-              <strong className="text-[#E6C783]">${confirmation.estimatedTotal.toLocaleString()}</strong>
+              <strong className="text-[#E6C783] tabular-nums">${confirmation.estimatedTotal.toLocaleString()}</strong>
               ) and will send confirmation details to <strong className="text-white">{email}</strong>.
             </p>
             <button
               type="button"
               onClick={() => setConfirmation(null)}
-              className="mt-2 min-h-[44px] px-6 rounded-full bg-[#C9A45C] text-[#1C1917] text-xs font-bold uppercase tracking-[0.18em] hover:bg-[#d9b672] transition-colors cursor-pointer"
+              className="mt-2 min-h-[44px] px-6 rounded-full bg-[#C9A45C] text-[#1C1917] text-sm font-semibold hover:bg-[#d9b672] transition-colors cursor-pointer"
             >
-              Modify Reservation
+              Modify reservation
             </button>
           </div>
         ) : (
@@ -113,9 +110,9 @@ export default function BookingSection({
               <div>
                 <label
                   htmlFor="luxe-guest-name"
-                  className="block text-xs uppercase tracking-[0.18em] text-[#1C1917]/75 font-semibold mb-2"
+                  className="block text-sm text-[#1C1917]/80 font-medium mb-2"
                 >
-                  Full Name
+                  Full name
                 </label>
                 <input
                   id="luxe-guest-name"
@@ -133,9 +130,9 @@ export default function BookingSection({
               <div>
                 <label
                   htmlFor="luxe-guest-email"
-                  className="block text-xs uppercase tracking-[0.18em] text-[#1C1917]/75 font-semibold mb-2"
+                  className="block text-sm text-[#1C1917]/80 font-medium mb-2"
                 >
-                  Email Address
+                  Email address
                 </label>
                 <input
                   id="luxe-guest-email"
@@ -158,9 +155,9 @@ export default function BookingSection({
               <div>
                 <label
                   htmlFor="luxe-check-in"
-                  className="block text-xs uppercase tracking-[0.18em] text-[#1C1917]/75 font-semibold mb-2"
+                  className="block text-sm text-[#1C1917]/80 font-medium mb-2"
                 >
-                  Check-In
+                  Check-in
                 </label>
                 <input
                   id="luxe-check-in"
@@ -178,9 +175,9 @@ export default function BookingSection({
               <div>
                 <label
                   htmlFor="luxe-check-out"
-                  className="block text-xs uppercase tracking-[0.18em] text-[#1C1917]/75 font-semibold mb-2"
+                  className="block text-sm text-[#1C1917]/80 font-medium mb-2"
                 >
-                  Check-Out
+                  Check-out
                 </label>
                 <input
                   id="luxe-check-out"
@@ -198,7 +195,7 @@ export default function BookingSection({
               <div>
                 <label
                   htmlFor="luxe-guests"
-                  className="block text-xs uppercase tracking-[0.18em] text-[#1C1917]/75 font-semibold mb-2"
+                  className="block text-sm text-[#1C1917]/80 font-medium mb-2"
                 >
                   Guests
                 </label>
@@ -208,20 +205,20 @@ export default function BookingSection({
                   onChange={(e) => setGuests(e.target.value)}
                   className="luxe-select"
                 >
-                  <option value="1">1 Guest</option>
-                  <option value="2">2 Guests</option>
-                  <option value="3">3 Guests</option>
-                  <option value="4">4 Guests</option>
-                  <option value="6">Up to 6 Guests</option>
+                  <option value="1">1 guest</option>
+                  <option value="2">2 guests</option>
+                  <option value="3">3 guests</option>
+                  <option value="4">4 guests</option>
+                  <option value="6">Up to 6 guests</option>
                 </select>
               </div>
 
               <div>
                 <label
                   htmlFor="luxe-suite"
-                  className="block text-xs uppercase tracking-[0.18em] text-[#1C1917]/75 font-semibold mb-2"
+                  className="block text-sm text-[#1C1917]/80 font-medium mb-2"
                 >
-                  Suite Category
+                  Suite category
                 </label>
                 <select
                   id="luxe-suite"
@@ -241,9 +238,9 @@ export default function BookingSection({
             <div>
               <label
                 htmlFor="luxe-notes"
-                className="block text-xs uppercase tracking-[0.18em] text-[#1C1917]/75 font-semibold mb-2"
+                className="block text-sm text-[#1C1917]/80 font-medium mb-2"
               >
-                Special Requests or Arrival Notes (Optional)
+                Special requests or arrival notes (optional)
               </label>
               <textarea
                 id="luxe-notes"
@@ -260,30 +257,27 @@ export default function BookingSection({
               </p>
             )}
 
-            <div className="rounded-2xl bg-[#F4F1ED] border border-[#1C1917]/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <Sparkles className="w-5 h-5 text-[#7A5C21] shrink-0" />
-                <div>
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#7A5C21] font-semibold">
-                    Estimated Direct Stay ({Math.max(nights, 1)}{' '}
-                    {Math.max(nights, 1) === 1 ? 'Night' : 'Nights'})
-                  </p>
-                  <p className="text-sm text-[#1C1917]/80">
-                    {suiteObj.name} · Breakfast &amp; Thermal Spa Included
-                  </p>
-                </div>
+            <div className="border-y border-[#1C1917]/15 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p className="text-sm text-[#7A5C21] font-semibold tabular-nums">
+                  Estimated direct stay ({Math.max(nights, 1)}{' '}
+                  {Math.max(nights, 1) === 1 ? 'night' : 'nights'})
+                </p>
+                <p className="text-base text-[#1C1917]/80">
+                  {suiteObj.name} · Breakfast and thermal spa included
+                </p>
               </div>
-              <div className="font-serif text-3xl text-[#1C1917] font-semibold">
+              <div className="font-serif text-3xl text-[#1C1917] font-semibold tabular-nums">
                 ${estimatedTotal.toLocaleString()}
               </div>
             </div>
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2.5 min-h-[52px] rounded-full bg-[#1C1917] text-[#F4F1ED] text-xs sm:text-sm font-bold uppercase tracking-[0.2em] hover:bg-[#7A5C21] transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2.5 min-h-[52px] rounded-full bg-[#1C1917] text-[#F4F1ED] text-base font-semibold hover:bg-[#7A5C21] transition-colors cursor-pointer"
             >
               <CalendarCheck className="w-4 h-4 text-[#C9A45C]" />
-              <span>Request Direct Reservation</span>
+              <span>Request direct reservation</span>
             </button>
           </form>
         )}

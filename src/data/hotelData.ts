@@ -166,7 +166,7 @@ export const reviewsData: ReviewItem[] = [
   },
   {
     quote:
-      'Seamless arrival, zero friction during booking, and genuinely thoughtful hospitality. The thermal spa sanctuary alone is worth returning for.',
+      'Smooth arrival, zero friction during booking, and genuinely thoughtful hospitality. The thermal spa sanctuary alone is worth returning for.',
     author: 'Kenji H.',
     role: 'Courtyard Sanctuary King · Verified Stay',
   },

@@ -55,7 +55,7 @@ export default function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-xs uppercase tracking-[0.2em] text-[#F4F1ED]/85 hover:text-[#C9A45C] transition-colors min-h-[44px] inline-flex items-center"
+                className="text-sm text-[#F4F1ED]/85 hover:text-[#C9A45C] transition-colors min-h-[44px] inline-flex items-center"
               >
                 {item.label}
               </a>
@@ -65,9 +65,9 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <a
               href="#book"
-              className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-[#C9A45C] text-[#1C1917] text-xs font-bold uppercase tracking-[0.18em] hover:bg-[#d9b672] transition-colors"
+              className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-[#C9A45C] text-[#1C1917] text-sm font-semibold hover:bg-[#d9b672] transition-colors"
             >
-              Reserve Stay
+              Reserve stay
             </a>
             <button
               type="button"
@@ -109,17 +109,14 @@ export default function Navbar() {
           </div>
 
           <nav className="my-8 flex flex-col gap-2" aria-label="Mobile directory">
-            {[...navLinks, { label: 'Reserve Stay', href: '#book' }].map((item, idx) => (
+            {[...navLinks, { label: 'Reserve stay', href: '#book' }].map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={closeDrawer}
-                className="flex items-baseline gap-4 py-3 border-b border-white/10 text-2xl font-serif text-[#F4F1ED] hover:text-[#C9A45C] transition-colors"
+                className="py-3 border-b border-white/10 text-2xl font-serif text-[#F4F1ED] hover:text-[#C9A45C] transition-colors"
               >
-                <span className="text-xs font-sans tracking-widest text-[#C9A45C]">
-                  0{idx + 1}
-                </span>
-                <span>{item.label}</span>
+                {item.label}
               </a>
             ))}
           </nav>

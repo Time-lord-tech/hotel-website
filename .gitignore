@@ -9,5 +9,6 @@ coverage/
 .agent/
 .agents/
 .gemini/
+.vercel/
 graphify-out/
 darken_text.py
